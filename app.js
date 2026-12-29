@@ -6,10 +6,19 @@ const WEBSITE_URL = "https://projekakhirkumpulan3-fyp.github.io/QR-BAGASI-SYSTEM
 const form = document.getElementById("bagasiForm");
 const mesej = document.getElementById("mesej");
 
+function janaID() {
+  if (window.crypto && crypto.randomUUID) {
+    return crypto.randomUUID();
+  }
+
+  return "BAG-" + Date.now() + "-" +
+    Math.random().toString(36).substring(2, 8);
+}
+
 form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  const bagasiID = crypto.randomUUID();
+  const bagasiID = janaID();
 
   const data = {
     action: "register",
@@ -26,27 +35,22 @@ form.addEventListener("submit", async function(event) {
     bagasi: document.getElementById("bagasi").value.trim()
   };
 
-  try {
-    mesej.textContent = "Sedang mendaftar bagasi...";
+  mesej.textContent = "Sedang menghantar pendaftaran...";
 
-    const response = await fetch(SCRIPT_URL, {
+  try {
+    await fetch(SCRIPT_URL, {
       method: "POST",
+      mode: "no-cors",
       headers: {
         "Content-Type": "text/plain;charset=utf-8"
       },
       body: JSON.stringify(data)
     });
 
-    const result = await response.json();
-
-    if (result.status !== "success") {
-      throw new Error(result.message || "Pendaftaran gagal");
-    }
-
-    const qrLink = WEBSITE_URL + "found.html?id=" + encodeURIComponent(bagasiID);
+    const qrLink = WEBSITE_URL +
+      "found.html?id=" + encodeURIComponent(bagasiID);
 
     document.getElementById("qrSection").style.display = "block";
-
     document.getElementById("qrcode").innerHTML = "";
 
     new QRCode(document.getElementById("qrcode"), {
@@ -59,26 +63,25 @@ form.addEventListener("submit", async function(event) {
       "ID Bagasi: " + bagasiID;
 
     document.getElementById("downloadQR").onclick = function() {
-      const qrCanvas = document.querySelector("#qrcode canvas");
+      const canvas = document.querySelector("#qrcode canvas");
 
-      if (!qrCanvas) {
+      if (!canvas) {
         mesej.textContent = "QR belum tersedia.";
         return;
       }
 
       const link = document.createElement("a");
       link.download = "QR-BAGASI-" + bagasiID + ".png";
-      link.href = qrCanvas.toDataURL("image/png");
+      link.href = canvas.toDataURL("image/png");
       link.click();
     };
 
-    mesej.textContent = "Pendaftaran berjaya! QR Bagasi telah dijana.";
+    mesej.textContent =
+      "Permintaan pendaftaran dihantar. Sila semak rekod Google Sheets sebelum menggunakan QR.";
 
     form.reset();
 
   } catch (error) {
-    console.error(error);
-    mesej.textContent =
-      "Pendaftaran gagal: " + error.message;
+    mesej.textContent = "Ralat: " + error.message;
   }
 });
