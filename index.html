@@ -63,13 +63,49 @@
 
     </form>
 
-    <p id="mesej"></p>
+    
+<p id="mesej"></p>
+
+<div id="qrSection" style="display:none; text-align:center; margin-top:30px;">
+  <h2>QR BAGASI ANDA</h2>
+  <p>Simpan QR Code ini dan lekatkan pada bagasi anda.</p>
+
+  <div id="qrcode" style="display:flex; justify-content:center; margin:20px;"></div>
+
+  <p id="bagasiIDDisplay"></p>
+
+  <button type="button" id="downloadQR">
+    MUAT TURUN QR
+  </button>
+</div>
+
+
+<!-- PAPARAN QR BAGASI -->
+<div id="qrSection" style="display:none; text-align:center; margin-top:30px;">
+
+  <h2>QR BAGASI ANDA</h2>
+
+  <p>Simpan QR Code ini dan lekatkan pada bagasi anda.</p>
+
+  <div id="qrcode"
+       style="display:flex; justify-content:center; margin:20px;">
+  </div>
+
+  <p id="bagasiIDDisplay"></p>
+
+  <button type="button" id="downloadQR">
+    Muat Turun QR
+  </button>
+
+</div>
 
     <p class="footer">
       QR Bagasi | Sistem Pengurusan Bagasi
     </p>
   </div>
 
-  <script src="app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script src="app.js"></script>
 </body>
 </html>
