@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran QR Bagasi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>QR BAGASI</h1>
+    <p class="subtitle">Sistem Pendaftaran dan Pengesanan Bagasi</p>
+
+    <form id="bagasiForm">
+
+      <h2>Maklumat Pemilik</h2>
+
+      <label>Nama penuh</label>
+      <input type="text" id="nama" required>
+
+      <label>Nombor telefon</label>
+      <input type="tel" id="telefon" required>
+
+      <label>Syarikat / Agensi</label>
+      <input type="text" id="agensi">
+
+      <h2>Maklumat Perjalanan</h2>
+
+      <label>Jenis perjalanan</label>
+      <select id="jenis" required>
+        <option value="">-- Pilih perjalanan --</option>
+        <option>Umrah</option>
+        <option>Haji</option>
+        <option>Melancong</option>
+        <option>Urusan kerja</option>
+        <option>Perjalanan lain</option>
+      </select>
+
+      <label>Tarikh berlepas</label>
+      <input type="date" id="tarikh" required>
+
+      <label>Lokasi berlepas</label>
+      <input type="text" id="asal" placeholder="Contoh: KLIA" required>
+
+      <label>Destinasi</label>
+      <input type="text" id="destinasi" placeholder="Contoh: Jeddah" required>
+
+      <label>Syarikat penerbangan / pengangkutan</label>
+      <input type="text" id="pengangkutan"
+             placeholder="Contoh: Malaysia Airlines">
+
+      <label>Nombor penerbangan / rujukan</label>
+      <input type="text" id="rujukan">
+
+      <h2>Maklumat Bagasi</h2>
+
+      <label>Nama atau penerangan bagasi</label>
+      <input type="text" id="bagasi"
+             placeholder="Contoh: Beg hitam besar" required>
+
+      <button type="submit">Semak Pendaftaran</button>
+
+    </form>
+
+    <p id="mesej"></p>
+
+    <p class="footer">
+      QR Bagasi | Sistem Pengurusan Bagasi
+    </p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
