@@ -1,4 +1,5 @@
 alert("FOUND.JS BERJAYA DIBUKA!");
+
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbysKrib4tDEg60726HD58xpumw3hRBz0KX4Dh7VJg3Qs8FEmnSFn7rGSUtiKm9DGxbc/exec";
 
 const params = new URLSearchParams(window.location.search);
