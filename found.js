@@ -4,10 +4,52 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbysKrib4tDEg60726HD5
 const params = new URLSearchParams(window.location.search);
 const bagasiID = params.get("id");
 
+const mesej = document.getElementById("mesejLokasi");
+
+// DAPATKAN MAKLUMAT PEMILIK
+function dapatkanPemilik() {
+  if (!bagasiID) {
+    mesej.textContent = "ID bagasi tidak sah.";
+    return;
+  }
+
+  const callbackName = "paparPemilik_" + Date.now();
+
+  window[callbackName] = function(data) {
+    delete window[callbackName];
+
+    if (data.status !== "success") {
+      mesej.textContent = "Maklumat pemilik tidak dijumpai.";
+      return;
+    }
+
+    document.getElementById("namaPemilik").textContent = data.nama;
+    document.getElementById("telefonPemilik").textContent = data.telefon;
+
+    const nombor = data.telefon.replace(/\D/g, "");
+    const nomborWhatsApp = nombor.startsWith("0")
+      ? "60" + nombor.substring(1)
+      : nombor;
+
+    document.getElementById("whatsappPemilik").href =
+      "https://wa.me/" + nomborWhatsApp;
+  };
+
+  const script = document.createElement("script");
+  script.src = SCRIPT_URL +
+    "?id=" + encodeURIComponent(bagasiID) +
+    "&callback=" + callbackName;
+
+  script.onerror = function() {
+    mesej.textContent = "Gagal mendapatkan maklumat pemilik.";
+    delete window[callbackName];
+  };
+
+  document.body.appendChild(script);
+}
+
+// HANTAR LOKASI
 document.getElementById("hantarLokasi").addEventListener("click", function() {
-
-  const mesej = document.getElementById("mesejLokasi");
-
   if (!bagasiID) {
     mesej.textContent = "ID bagasi tidak sah.";
     return;
@@ -21,7 +63,6 @@ document.getElementById("hantarLokasi").addEventListener("click", function() {
   mesej.textContent = "Meminta kebenaran lokasi...";
 
   navigator.geolocation.getCurrentPosition(async function(position) {
-
     const data = {
       action: "location",
       bagasiID: bagasiID,
@@ -39,15 +80,14 @@ document.getElementById("hantarLokasi").addEventListener("click", function() {
         body: JSON.stringify(data)
       });
 
-      mesej.textContent =
-        "Permintaan lokasi telah dihantar. Terima kasih!";
-
+      mesej.textContent = "Permintaan lokasi telah dihantar. Terima kasih!";
     } catch (error) {
       mesej.textContent = "Gagal menghantar lokasi.";
     }
-
   }, function() {
-    mesej.textContent =
-      "Kebenaran lokasi tidak diberikan atau lokasi tidak dapat diperoleh.";
+    mesej.textContent = "Kebenaran lokasi tidak diberikan atau lokasi tidak dapat diperoleh.";
   });
 });
+
+// JALANKAN
+dapatkanPemilik();
