@@ -26,13 +26,22 @@ function dapatkanPemilik() {
     document.getElementById("namaPemilik").textContent = data.nama;
     document.getElementById("telefonPemilik").textContent = data.telefon;
 
-    const nombor = data.telefon.replace(/\D/g, "");
-    const nomborWhatsApp = nombor.startsWith("0")
-      ? "60" + nombor.substring(1)
-      : nombor;
+    let nombor = String(data.telefon).replace(/\D/g, "");
 
-    document.getElementById("whatsappPemilik").href =
-      "https://wa.me/" + nomborWhatsApp;
+if (nombor.startsWith("00")) {
+  nombor = nombor.substring(2);
+} else if (nombor.startsWith("0")) {
+  nombor = "60" + nombor.substring(1);
+}
+
+const butangWhatsApp = document.getElementById("whatsappPemilik");
+
+if (nombor.startsWith("60") && nombor.length >= 11 && nombor.length <= 13) {
+  butangWhatsApp.href = "https://wa.me/" + nombor;
+  butangWhatsApp.style.display = "block";
+} else {
+  butangWhatsApp.style.display = "none";
+}
   };
 
   const script = document.createElement("script");
