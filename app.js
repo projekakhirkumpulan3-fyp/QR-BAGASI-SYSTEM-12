@@ -1,5 +1,5 @@
 
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbysKrib4tDEg60726HD58xpumw3hRBz0KX4Dh7VJg3Qs8FEmnSFn7rGSUtiKm9DGxbc/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzJjDRBgRAy3wCf-3df_1zhaA2gtMz2apZJ4LfyAA5SJk8oUV-aw4VMVjGB4RBxM3yI/exec";
 
 const WEBSITE_URL = "https://projekakhirkumpulan3-fyp.github.io/QR-BAGASI-SYSTEM-12/";
 
