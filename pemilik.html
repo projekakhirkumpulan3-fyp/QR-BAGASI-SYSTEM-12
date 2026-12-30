@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Pemilik Bagasi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>PANEL PEMILIK BAGASI</h1>
+    <p>Masukkan ID bagasi dan kod akses anda.</p>
+
+    <label>ID Bagasi</label>
+    <input type="text" id="bagasiID"
+      placeholder="Masukkan ID Bagasi">
+
+    <label>Kod Akses Pemilik</label>
+    <input type="password" id="kodAkses"
+      placeholder="Masukkan kod akses">
+
+    <button id="semakLokasi">LIHAT LOKASI BAGASI</button>
+
+    <p id="mesejPemilik"></p>
+
+    <div id="hasilLokasi" style="display:none;">
+      <h2>LOKASI TERKINI</h2>
+      <p id="masaLokasi"></p>
+      <a id="petaLokasi" target="_blank"
+        rel="noopener noreferrer">
+        BUKA GOOGLE MAPS
+      </a>
+    </div>
+  </div>
+
+  <script src="pemilik.js"></script>
+</body>
+</html>

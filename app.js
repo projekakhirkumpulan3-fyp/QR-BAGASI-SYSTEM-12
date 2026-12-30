@@ -19,10 +19,12 @@ form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
   const bagasiID = janaID();
+  const kodAkses = janaID().replace(/-/g, "").substring(0, 10).toUpperCase();
 
   const data = {
     action: "register",
     bagasiID: bagasiID,
+    kodAkses: kodAkses,
     nama: document.getElementById("nama").value.trim(),
     telefon: document.getElementById("telefon").value.trim(),
     agensi: document.getElementById("agensi").value.trim(),
@@ -61,6 +63,8 @@ form.addEventListener("submit", async function(event) {
 
     document.getElementById("bagasiIDDisplay").textContent =
       "ID Bagasi: " + bagasiID;
+    document.getElementById("kodAksesDisplay").textContent =
+      kodAkses;
 
     document.getElementById("downloadQR").onclick = function() {
       const canvas = document.querySelector("#qrcode canvas");
