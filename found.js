@@ -28,23 +28,27 @@ function dapatkanPemilik() {
 
     let nombor = String(data.telefon).replace(/\D/g, "");
 
-if (nombor.startsWith("00")) {
-  nombor = nombor.substring(2);
-} else if (nombor.startsWith("0")) {
-  nombor = "60" + nombor.substring(1);
-}
+    if (nombor.startsWith("00")) {
+      nombor = nombor.substring(2);
+    } else if (nombor.startsWith("0")) {
+      nombor = "60" + nombor.substring(1);
+    }
 
-const butangWhatsApp = document.getElementById("whatsappPemilik");
+    const butangWhatsApp =
+      document.getElementById("whatsappPemilik");
 
-if (nombor.startsWith("60") && nombor.length >= 11 && nombor.length <= 13) {
-  butangWhatsApp.href = "https://wa.me/" + nombor;
-  butangWhatsApp.style.display = "block";
-} else {
-  butangWhatsApp.style.display = "none";
-}
+    if (nombor.startsWith("60") &&
+        nombor.length >= 11 &&
+        nombor.length <= 13) {
+      butangWhatsApp.href = "https://wa.me/" + nombor;
+      butangWhatsApp.style.display = "block";
+    } else {
+      butangWhatsApp.style.display = "none";
+    }
   };
 
   const script = document.createElement("script");
+
   script.src = SCRIPT_URL +
     "?id=" + encodeURIComponent(bagasiID) +
     "&callback=" + callbackName;
@@ -89,12 +93,14 @@ document.getElementById("hantarLokasi").addEventListener("click", function() {
         body: JSON.stringify(data)
       });
 
-      mesej.textContent = "Permintaan lokasi telah dihantar. Terima kasih!";
+      mesej.textContent =
+        "Permintaan lokasi telah dihantar. Terima kasih!";
     } catch (error) {
       mesej.textContent = "Gagal menghantar lokasi.";
     }
   }, function() {
-    mesej.textContent = "Kebenaran lokasi tidak diberikan atau lokasi tidak dapat diperoleh.";
+    mesej.textContent =
+      "Kebenaran lokasi tidak diberikan atau lokasi tidak dapat diperoleh.";
   });
 });
 
