@@ -28,23 +28,34 @@ function dapatkanPemilik() {
 
     let nombor = String(data.telefon).replace(/\D/g, "");
 
-    if (nombor.startsWith("00")) {
-      nombor = nombor.substring(2);
-    } else if (nombor.startsWith("0")) {
-      nombor = "60" + nombor.substring(1);
-    }
+if (nombor.startsWith("00")) {
+  nombor = nombor.substring(2);
+}
 
-    const butangWhatsApp =
-      document.getElementById("whatsappPemilik");
+// Format 0123456789
+if (nombor.startsWith("0")) {
+  nombor = "60" + nombor.substring(1);
+}
 
-    if (nombor.startsWith("60") &&
-        nombor.length >= 11 &&
-        nombor.length <= 13) {
-      butangWhatsApp.href = "https://wa.me/" + nombor;
-      butangWhatsApp.style.display = "block";
-    } else {
-      butangWhatsApp.style.display = "none";
-    }
+// Format 123456789 apabila angka 0 dibuang Google Sheets
+else if (
+  nombor.startsWith("1") &&
+  (nombor.length === 9 || nombor.length === 10)
+) {
+  nombor = "60" + nombor;
+}
+
+const butangWhatsApp =
+  document.getElementById("whatsappPemilik");
+
+if (
+  /^60(?:1[0-9]{8,9})$/.test(nombor)
+) {
+  butangWhatsApp.href = "https://wa.me/" + nombor;
+  butangWhatsApp.style.display = "block";
+} else {
+  butangWhatsApp.style.display = "none";
+}
   };
 
   const script = document.createElement("script");
